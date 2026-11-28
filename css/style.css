@@ -306,13 +306,15 @@ h3 { font-size: 2rem; line-height: 1.05; }
 @media (min-width: 860px) {
   .bento {
     grid-template-columns: 1.4fr 1fr 1fr;
-    grid-template-areas: "rimon orange carrot" "rimon falooda falooda";
+    grid-template-areas: "rimon orange carrot" "rimon falooda brad";
     grid-auto-rows: minmax(250px, auto);
   }
   .tile--rimon { grid-area: rimon; }
   .tile--orange { grid-area: orange; }
   .tile--carrot { grid-area: carrot; }
   .tile--falooda { grid-area: falooda; }
+  .tile--brad { grid-area: brad; }
+  .bento .tile--falooda, .bento .tile--brad { min-height: 390px; }
 }
 .tile {
   position: relative;
@@ -345,7 +347,10 @@ h3 { font-size: 2rem; line-height: 1.05; }
 .tile--falooda { color: var(--garnet-900); background: linear-gradient(165deg, #ffe6ea, #ffb3bf); }
 .tile--falooda .cup { width: 120px; left: 32px; top: 16px; }
 .tile--falooda h3 { font-size: 3.6rem; }
-@media (max-width: 859px) { .tile--falooda { min-height: 420px; } .tile--rimon { min-height: 520px; } .tile--orange { min-height: 460px; } .tile--carrot { min-height: 360px; } }
+.tile--brad { color: var(--garnet-900); background: linear-gradient(165deg, #e6f7ff, #b5e3ff); }
+.tile--brad .cup { position: static; flex: 1 1 0; width: 100%; height: 0; min-height: 120px; margin: 34px 0 14px; }
+.tile--brad h3 { font-size: 3.6rem; }
+@media (max-width: 859px) { .tile--falooda { min-height: 420px; } .tile--rimon { min-height: 520px; } .tile--orange { min-height: 460px; } .tile--carrot { min-height: 360px; } .tile--brad { min-height: 420px; } }
 @media (min-width: 860px) { .tile--orange, .tile--carrot { min-height: 420px; } }
 .tile-bg { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: 18% 50%; }
 .tile--carrot { --shade: 110, 30, 0; }
