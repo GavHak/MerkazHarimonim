@@ -142,11 +142,31 @@
         nm.textContent = q.name;
         who.appendChild(av);
         who.appendChild(nm);
+        if (q.rating) {
+          var sc = document.createElement("span");
+          sc.className = "quote-score";
+          sc.textContent = q.rating + "/5";
+          sc.setAttribute("aria-label", "דירוג " + q.rating + " מתוך 5");
+          who.appendChild(sc);
+        }
         li.appendChild(who);
       }
       quotesGrid.appendChild(li);
       return li;
     });
+    var ratingEl = document.getElementById("quotes-rating");
+    var scores = quotes.map(function (q) { return Number(q.rating); }).filter(function (n) { return n > 0; });
+    if (ratingEl && scores.length) {
+      var avg = scores.reduce(function (a, b) { return a + b; }, 0) / scores.length;
+      ratingEl.innerHTML = "";
+      [["rating-num", avg.toFixed(1)], ["rating-of", "מתוך 5"], ["rating-note", "ממוצע על בסיס " + scores.length + " ביקורות לקוחות"]].forEach(function (p) {
+        var s = document.createElement("span");
+        s.className = p[0];
+        s.textContent = p[1];
+        ratingEl.appendChild(s);
+      });
+      ratingEl.hidden = false;
+    }
     var reveal = function () {
       var next = Math.min(shown + STEP, cards.length);
       for (var i = shown; i < next; i++) cards[i].hidden = false;

@@ -666,3 +666,11 @@ h3 { font-size: 2rem; line-height: 1.05; }
 .visit-map { grid-column: 1 / -1; position: relative; z-index: 2; aspect-ratio: 16 / 7; min-height: 260px; border-radius: 24px; overflow: hidden; background: #fff; }
 .visit-map iframe { width: 100%; height: 100%; border: 0; display: block; }
 .h1-plain { font-size: clamp(3rem, 8vw, 5rem); color: var(--garnet-700); line-height: 1; }
+
+/* ---------- rating summary ---------- */
+.rating-summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 18px 0 0; }
+.rating-summary[hidden] { display: none; }
+.rating-num { font: 700 clamp(4rem, 10vw, 6rem)/0.8 var(--display); color: #fff; }
+.rating-of { font: 700 1.9rem/1 var(--display); color: var(--aril); }
+.rating-note { flex-basis: 100%; color: #f3d4d9; font-size: 1.05rem; }
+.quote-score { margin-inline-start: auto; padding: 3px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); font-size: 0.95rem; font-weight: 700; color: #fff; }
