@@ -83,20 +83,18 @@
     badge.innerHTML = "מאז<br>" + String(owners.since).replace(/[<>&]/g, "");
   }
 
-  // ---- Press: articles about the shop (shown only when provided) ----
-  var pressSection = document.getElementById("press");
-  var pressGrid = document.getElementById("press-grid");
-  var press = (SITE.press || []).filter(function (a) { return a && a.title && /^https?:\/\//.test(a.url || ""); });
-  if (pressSection && pressGrid && press.length) {
-    press.forEach(function (a) {
+  // ---- Press articles and linked videos: cards that open in a new tab (shown only when provided) ----
+  function linkCards(list, grid, section, cta) {
+    var items = (list || []).filter(function (a) { return a && a.title && /^https?:\/\//.test(a.url || ""); });
+    if (!grid || !items.length) return;
+    items.forEach(function (a) {
       var li = document.createElement("li");
       var link = document.createElement("a");
       link.className = "press-card";
       link.href = a.url;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      var parts = [["press-source", a.source], ["press-title", a.title], ["press-date", a.date], ["press-note", a.note]];
-      parts.forEach(function (pt) {
+      [["press-source", a.source], ["press-title", a.title], ["press-date", a.date], ["press-note", a.note]].forEach(function (pt) {
         if (!pt[1]) return;
         var el = document.createElement("span");
         el.className = pt[0];
@@ -105,13 +103,16 @@
       });
       var more = document.createElement("span");
       more.className = "press-more";
-      more.textContent = "לקריאת הכתבה";
+      more.textContent = cta;
       link.appendChild(more);
       li.appendChild(link);
-      pressGrid.appendChild(li);
+      grid.appendChild(li);
     });
-    pressSection.hidden = false;
+    if (section) section.hidden = false;
+    grid.hidden = false;
   }
+  linkCards(SITE.press, document.getElementById("press-grid"), document.getElementById("press"), "לקריאת הכתבה");
+  linkCards(SITE.videoLinks, document.getElementById("video-links"), null, "לצפייה בסרטון");
 
   // ---- Customer quotes: a grid, 10 at first, "show more" reveals 10 at a time ----
   var quotesSection = document.getElementById("quotes");
